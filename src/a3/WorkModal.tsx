@@ -16,11 +16,11 @@ const META: Record<string, { subtitle: string; role: string; skills: string[] }>
   relayos: { subtitle: 'Voice AI for manufacturers', role: 'Product designer · independent concept', skills: ['Voice AI', 'WhatsApp UX', 'Multilingual design', 'Service design', 'Engineering handoff'] },
 };
 
-type TabKey = 'overview' | 'lead' | 'process' | 'decisions' | 'outcome';
-const TAB_LABEL: Record<TabKey, string> = { overview: 'Overview', lead: 'How I led', process: 'Process', decisions: 'Key decisions', outcome: 'Outcome' };
+type TabKey = 'overview' | 'build' | 'lead' | 'process' | 'decisions' | 'outcome';
+const TAB_LABEL: Record<TabKey, string> = { overview: 'Overview', build: 'How I built it', lead: 'How I led', process: 'Process', decisions: 'Key decisions', outcome: 'Outcome' };
 const GROUP: Record<Section['kind'], Exclude<TabKey, 'overview'>> = {
   lede: 'process', list: 'process', steps: 'process', image: 'process', gallery: 'process',
-  decisions: 'decisions', outcome: 'outcome', results: 'outcome', pairs: 'outcome', leadership: 'lead',
+  decisions: 'decisions', outcome: 'outcome', results: 'outcome', pairs: 'outcome', leadership: 'lead', build: 'build',
 };
 
 type Block = { kind: 'wide'; shot: Shot } | { kind: 'phones'; shots: Shot[] };
@@ -50,13 +50,13 @@ function blocksFor(c: Case): Block[] {
   return out;
 }
 
-export function WorkModal({ c, onClose }: { c: Case; onClose: () => void }) {
+export function WorkModal({ c, onClose, initialTab = 'overview' }: { c: Case; onClose: () => void; initialTab?: 'overview' | 'build' }) {
   const panel = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const [copied, setCopied] = useState(false);
-  const [tab, setTab] = useState<TabKey>('overview');
+  const [tab, setTab] = useState<TabKey>(initialTab);
   const body = useRef<HTMLDivElement>(null);
-  const tabs: TabKey[] = ['overview', ...(['lead', 'process', 'decisions', 'outcome'] as const).filter((k) => c.sections.some((x) => GROUP[x.kind] === k))];
+  const tabs: TabKey[] = ['overview', ...(['build', 'lead', 'process', 'decisions', 'outcome'] as const).filter((k) => c.sections.some((x) => GROUP[x.kind] === k))];
 
   // New tab: back to the top, and show its content (no scroll-reveal inside the preview).
   useEffect(() => {
@@ -109,6 +109,11 @@ export function WorkModal({ c, onClose }: { c: Case; onClose: () => void }) {
         <header className="wm__head">
           <h2 id="wm-title">{c.name} <span className="wm__dash">—</span> <em>{meta?.subtitle ?? c.title}</em></h2>
           <div className="wm__actions">
+            {c.live && (
+              <a className="live-link live-link--pill" href={c.live} target="_blank" rel="noreferrer">
+                <i aria-hidden="true" />Live <span aria-hidden="true">↗</span>
+              </a>
+            )}
             <button type="button" className="wm__copy" onClick={copy} aria-live="polite">
               {copied ? 'Link copied' : 'Copy link'}
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" /></svg>
@@ -208,7 +213,7 @@ export function WorkModal({ c, onClose }: { c: Case; onClose: () => void }) {
               )}
               {c.sections.filter((x) => GROUP[x.kind] === tab).map((x) => (
                 <section key={x.title} className="wm__sec">
-                  {x.title !== TAB_LABEL[tab] && x.title !== 'Outcome' && x.kind !== 'leadership' && <h3 className="wm__sec-h">{x.title}</h3>}
+                  {x.title !== TAB_LABEL[tab] && x.title !== 'Outcome' && x.kind !== 'leadership' && x.kind !== 'build' && <h3 className="wm__sec-h">{x.title}</h3>}
                   <Body s={x} />
                 </section>
               ))}

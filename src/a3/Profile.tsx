@@ -108,7 +108,7 @@ export function ProfileHead() {
           </span>
         </div>
         <h1 className="pf__name">{profile.name}</h1>
-        <p className="pf__tag">Product designer for AI and in-car products.</p>
+        <p className="pf__tag">Product designer for AI and in-car products. I build what I design.</p>
         <div className="pf__ctas">
           <a className="pf__btn" href={MAILTO}>Message</a>
         </div>

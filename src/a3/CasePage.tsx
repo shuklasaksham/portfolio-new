@@ -142,6 +142,7 @@ export function Body({ s }: { s: Section }) {
         </dl>
       );
     case 'leadership':
+    case 'build':
       return (
         <div className="lead">
           {s.items.map(([k, v], i) => (
@@ -277,6 +278,11 @@ export default function CasePage() {
         <div className="chead__main">
           <h1 className="h-case"><Accent text={c.title} accent={c.accent} /></h1>
           <p className="chead__sum">{c.summary}</p>
+          {c.live && (
+            <a className="live-link" href={c.live} target="_blank" rel="noreferrer">
+              <i aria-hidden="true" />Live at {c.live.replace(/^https?:\/\//, '')} <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       </section>
 
