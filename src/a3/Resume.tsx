@@ -20,7 +20,7 @@ export default function Resume() {
   return (
     <div className="page resume">
       <section className="wrap grid rhead">
-        <p className="lbl lbl--muted rhead__crumb"><Link to="/">← Work</Link> / Résumé</p>
+        <p className="lbl lbl--muted rhead__crumb"><Link to="/resume">← Résumé</Link> / Print version</p>
         <div className="rhead__main">
           <h1 className="h-case">Résumé</h1>
           <div className="hero__ctas">

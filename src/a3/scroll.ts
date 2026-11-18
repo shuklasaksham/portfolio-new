@@ -93,6 +93,8 @@ export function useRouteScroll() {
   }, []);
 
   useEffect(() => {
+    // The résumé is a popup: leave the page behind it where it is.
+    if (pathname.replace(/\/+$/, '') === '/resume') return;
     current = storeKey(key, pathname);
     const done = () => { frozen = false; firstLoad = false; save(); };
     const id = decodeURIComponent(hash.slice(1));

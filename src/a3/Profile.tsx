@@ -1,7 +1,7 @@
 // Profile layout shared by the home tabs (Work, Posts, Reviews) and About:
 // who I am and the reel on top, then tabs.
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { home, profile, type Case, type Shot } from './content';
 import { GmailIcon, InstagramIcon, LinkedInIcon, PinIcon, ResumeIcon } from './brand';
 import { Accent, Img } from './ui';
@@ -53,12 +53,13 @@ function Stats() {
 }
 
 export function Socials() {
+  const location = useLocation();
   return (
     <span className="pf__icons">
       <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="pf__icon pf__icon--li"><LinkedInIcon /></a>
       <a href={profile.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="pf__icon pf__icon--ig"><InstagramIcon /></a>
       <a href={MAILTO} aria-label="Email" className="pf__icon pf__icon--mail"><GmailIcon /></a>
-      <Link to="/resume" aria-label="Résumé" className="pf__icon pf__icon--cv"><ResumeIcon /></Link>
+      <Link to="/resume" state={{ bg: location }} aria-label="Résumé" className="pf__icon pf__icon--cv"><ResumeIcon /></Link>
     </span>
   );
 }

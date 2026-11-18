@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const url = process.argv[2] ?? 'http://127.0.0.1:5173/resume';
+const url = process.argv[2] ?? 'http://127.0.0.1:5173/resume/print';
 const out = resolve('public/Saksham-Shukla-Resume.pdf');
 const browsers = [
   process.env.CHROME_PATH,
