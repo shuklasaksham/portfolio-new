@@ -27,7 +27,10 @@ function Built({ onOpen }: { onOpen: (c: Case) => void }) {
       <div className="built__grid">
         {BUILT.map((b) => (
           <article key={b.slug} className="built__card">
-            <img src={`/img/covers/${b.slug}.webp`} width={1200} height={900} alt="" loading="lazy" />
+            <picture>
+              <source media="(max-width: 639px)" srcSet={`/img/covers/shots/${b.slug}.webp`} width={1200} height={750} />
+              <img src={`/img/covers/${b.slug}.webp`} width={1200} height={900} alt="" loading="lazy" />
+            </picture>
             <div className="built__body">
               <p className="built__name"><b>{b.name}</b><span className="built__dot" aria-hidden="true" />Live</p>
               <p className="built__what">{b.what}</p>

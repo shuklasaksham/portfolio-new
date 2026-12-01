@@ -1,10 +1,11 @@
-// Renders the work-tile covers (1200×900) to public/img/covers/<slug>.webp.
+// Renders the work-tile covers (1200×900) to public/img/covers/<slug>.webp, a phone version
+// with larger text (1080×1180) to covers/m/, and screens only (1200×750) to covers/shots/.
 // Each cover: company and my role, the headline, one sourced result, and the real screens.
 // Run: npm run covers
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
@@ -82,17 +83,51 @@ h1 em { font: italic 400 1.08em/1 Newsreader, serif; letter-spacing: -0.02em; co
 .wide-phone .b { width: 250px; right: 110px; top: 330px; border-radius: 26px; }
 `;
 
-const page = (c) => {
+// Phone covers: shown about 335px wide, so the smallest text is 34px here (about 11px on screen).
+const mCss = `
+html, body { width: 1080px; height: 1180px; }
+body { padding: 72px 68px 0; }
+.eyebrow, h1, .stat { position: static; max-width: none; }
+.eyebrow { font-size: 34px; line-height: 1.35; letter-spacing: .06em; text-wrap: balance; }
+h1 { margin-top: 26px; font-size: 92px; text-wrap: balance; }
+h1 em { white-space: nowrap; }
+.stat { display: flex; align-items: baseline; gap: 22px; margin-top: 34px; text-align: left; }
+.stat b { font-size: 84px; }
+.stat span { margin: 0; font-size: 34px; letter-spacing: .06em; }
+.art { position: absolute; left: 0; right: 0; top: 600px; height: 580px; }
+.phones { top: 0; gap: 30px; }
+.phones img, .phones.n3 img { width: 290px; border-radius: 32px; }
+.phones.n4 { gap: 22px; }
+.phones.n4 img { width: 222px; border-radius: 26px; }
+.pair .a, .wide-phone .a { width: 860px; left: 68px; top: 10px; }
+.pair .b { width: 560px; right: 40px; top: 200px; }
+.wide-phone .a { width: 780px; }
+.wide-phone .b { width: 290px; right: 60px; top: 60px; border-radius: 32px; }
+`;
+const shotsCss = `
+html, body { width: 1200px; height: 750px; }
+.art { position: absolute; inset: 0; }
+.phones { top: 80px; gap: 44px; }
+.phones.n3 img { width: 290px; border-radius: 32px; }
+.pair .a { width: 860px; left: 70px; top: 80px; }
+.pair .b { width: 560px; right: 50px; top: 270px; }
+`;
+const SHOTS_ONLY = ['darpan', 'bracket'];
+/** Phone titles keep their line break when both lines fit; longer ones wrap on their own. */
+const phoneTitle = (t) => (t.split('<br>').some((l) => l.replace(/<[^>]+>/g, '').length > 23) ? t.replaceAll('<br>', ' ') : t);
+const VARIANTS = [['cover', 1200, 900], ['m', 1080, 1180], ['shots', 1200, 750]];
+
+const page = (c, variant = 'cover') => {
   let shots = '';
   if (c.layout === 'phones') shots = `<div class="phones n${c.shots.length}">${c.shots.map((s) => `<img src="${img(s)}" alt="">`).join('')}</div>`;
   else shots = `<div class="${c.layout}"><img class="shot a" src="${img(c.shots[0])}" alt=""><img class="shot b" src="${img(c.shots[1])}" alt=""></div>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Newsreader:ital,opsz,wght@1,6..72,400&display=block" rel="stylesheet">
-<style>${css}</style></head><body>
-<p class="eyebrow">${c.eyebrow}</p>
-<h1>${c.title}</h1>
-<p class="stat"><b>${c.n}</b><span>${c.label}</span></p>
-${shots}
+<style>${css}${variant === 'm' ? mCss : variant === 'shots' ? shotsCss : ''}</style></head><body>
+${variant === 'shots' ? '' : `<p class="eyebrow">${c.eyebrow}</p>
+<h1>${variant === 'm' ? phoneTitle(c.title) : c.title}</h1>
+<p class="stat"><b>${c.n}</b><span>${c.label}</span></p>`}
+${variant === 'cover' ? shots : `<div class="art">${shots}</div>`}
 </body></html>`;
 };
 
@@ -100,14 +135,19 @@ const only = process.argv.slice(2);
 const dir = mkdtempSync(join(tmpdir(), 'covers-'));
 try {
   for (const c of COVERS.filter((x) => !only.length || only.includes(x.slug))) {
-    const html = join(dir, `${c.slug}.html`);
-    const png = join(dir, `${c.slug}.png`);
-    writeFileSync(html, page(c));
-    execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
-      '--force-device-scale-factor=1', '--window-size=1200,900', '--virtual-time-budget=8000', `--screenshot=${png}`, pathToFileURL(html).href]);
-    const out = resolve('public/img/covers', `${c.slug}.webp`);
-    const r = await sharp(png).webp({ quality: 86, effort: 5 }).toFile(out);
-    console.log(`${c.slug}.webp  ${Math.round(r.size / 1024)} KB`);
+    for (const [variant, w, h] of VARIANTS) {
+      if (variant === 'shots' && !SHOTS_ONLY.includes(c.slug)) continue;
+      const name = variant === 'cover' ? c.slug : `${variant}/${c.slug}`;
+      const html = join(dir, `${variant}-${c.slug}.html`);
+      const png = join(dir, `${variant}-${c.slug}.png`);
+      writeFileSync(html, page(c, variant));
+      execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
+        '--force-device-scale-factor=1', `--window-size=${w},${h}`, '--virtual-time-budget=8000', `--screenshot=${png}`, pathToFileURL(html).href]);
+      const out = resolve('public/img/covers', `${name}.webp`);
+      mkdirSync(dirname(out), { recursive: true });
+      const r = await sharp(png).webp({ quality: 86, effort: 5 }).toFile(out);
+      console.log(`${name}.webp  ${Math.round(r.size / 1024)} KB`);
+    }
   }
 } finally {
   rmSync(dir, { recursive: true, force: true });

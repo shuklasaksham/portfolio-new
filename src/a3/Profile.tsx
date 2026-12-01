@@ -188,7 +188,10 @@ export function Tile({ c, onOpen }: { c: Case; onOpen?: (c: Case) => void }) {
         onOpen(c);
       }}
     >
-      <img src={`/img/covers/${c.slug}.webp`} width={1200} height={900} loading="lazy" decoding="async" alt="" />
+      <picture>
+        <source media="(max-width: 639px)" srcSet={`/img/covers/m/${c.slug}.webp`} width={1080} height={1180} />
+        <img src={`/img/covers/${c.slug}.webp`} width={1200} height={900} loading="lazy" decoding="async" alt="" />
+      </picture>
       <span className="sr-only">{c.name}: {c.title} {t.stat.n} {t.stat.label}.</span>
     </Link>
   );
