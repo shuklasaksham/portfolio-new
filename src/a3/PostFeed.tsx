@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { profile } from './content';
+import { usePopupState } from './popup';
 import { posts, type Post } from './posts';
 import { Img } from './ui';
 
@@ -91,6 +92,7 @@ function PostCard({ p, i }: { p: Post; i: number }) {
   const [long, setLong] = useState(false);
   const [open, setOpen] = useState(false);
   const [liked, setLiked] = useState(false);
+  const popup = usePopupState();
   const url = `${profile.site}/posts#${p.id}`;
 
   useEffect(() => {
@@ -136,7 +138,7 @@ function PostCard({ p, i }: { p: Post; i: number }) {
           <button type="button" className={liked ? 'is-liked' : ''} aria-pressed={liked} aria-label="Like" title="Like" onClick={() => setLiked((v) => !v)}>
             <Icon d={I.like} fill={liked ? 'currentColor' : 'none'} />
           </button>
-          {p.slug && <Link to={`/work/${p.slug}`} className="sp__case">Case study <span aria-hidden="true">→</span></Link>}
+          {p.slug && <Link to={`/work/${p.slug}`} state={popup} className="sp__case">Case study <span aria-hidden="true">→</span></Link>}
           <span className="sp__end"><ShareMenu title={p.title} url={url} /></span>
         </footer>
       </div>

@@ -1,13 +1,11 @@
 import { useEffect, type ReactNode } from 'react';
-import { TIER_TAG, type Shot, type Tier } from './content';
+import type { Shot } from './content';
 
 /* ---------- small pieces ---------- */
 
 export const Label = ({ children, tone, as: As = 'p' }: { children: ReactNode; tone?: 'accent' | 'muted'; as?: 'p' | 'span' }) => (
   <As className={`lbl${tone ? ` lbl--${tone}` : ''}`}>{children}</As>
 );
-
-export const Tag = ({ tier }: { tier: Tier }) => <span className={`tag tag--${tier}`}>{TIER_TAG[tier]}</span>;
 
 /** Title with the accent phrase set in Newsreader italic. */
 export function Accent({ text, accent }: { text: string; accent: string }) {
@@ -35,11 +33,11 @@ export const Img = ({ shot, className, eager }: { shot: Shot; className?: string
 );
 
 /** Instrument-style gauge used only in the HARMAN work. */
-export function Gauge({ n, label, fill, size = 'md' }: { n: string; label: string; fill: number; size?: 'sm' | 'md' }) {
+export function Gauge({ n, label, fill }: { n: string; label: string; fill: number }) {
   const r = 52;
   const arc = 2 * Math.PI * r * 0.75;
   return (
-    <div className={`gauge gauge--${size}`} role="img" aria-label={`${n} ${label}`}>
+    <div className="gauge" role="img" aria-label={`${n} ${label}`}>
       <svg viewBox="0 0 128 128" aria-hidden="true">
         <circle className="gauge__track" cx="64" cy="64" r={r} strokeDasharray={`${arc} 999`} transform="rotate(135 64 64)" />
         <circle

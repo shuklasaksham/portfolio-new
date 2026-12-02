@@ -5,7 +5,7 @@ import { prerender } from 'react-dom/static';
 import { StaticRouter } from 'react-router-dom';
 import App from './App';
 
-export { cases, profile, home, about } from './a3/content';
+export { cases, profile, home } from './a3/content';
 
 export async function render(url: string): Promise<string> {
   const { prelude } = await prerender(

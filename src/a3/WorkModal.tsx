@@ -1,7 +1,8 @@
-// Project preview that opens over the work grid: role, description, skills and the
-// key result on the left; every screen from the case study on the right.
+// The case study, as a popup at /work/<slug>: an overview with the key result and every
+// screen, then tabs for the process, decisions and outcome. All tabs are in the HTML (the
+// closed ones hidden), so search engines and link readers get the whole case study.
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { Body } from './CasePage';
+import { Body } from './CaseBody';
 import { home, profile, type Case, type Section, type Shot } from './content';
 import { Img } from './ui';
 
@@ -55,14 +56,13 @@ export function WorkModal({ c, onClose, initialTab = 'overview' }: { c: Case; on
   const close = useRef<HTMLButtonElement>(null);
   const [copied, setCopied] = useState(false);
   const [tab, setTab] = useState<TabKey>(initialTab);
-  const body = useRef<HTMLDivElement>(null);
   const tabs: TabKey[] = ['overview', ...(['build', 'lead', 'process', 'decisions', 'outcome'] as const).filter((k) => c.sections.some((x) => GROUP[x.kind] === k))];
 
-  // New tab: back to the top, and show its content (no scroll-reveal inside the preview).
+  // No scroll-reveal inside the popup; each tab opens at its top.
   useEffect(() => {
-    if (body.current) body.current.scrollTop = 0;
     panel.current?.querySelectorAll('[data-rv]').forEach((el) => el.classList.add('is-in'));
-  }, [tab]);
+  }, []);
+  useEffect(() => { document.getElementById(`wm-panel-${tab}`)?.scrollTo({ top: 0, behavior: 'instant' }); }, [tab]);
 
   const onTabKey = (e: ReactKeyboardEvent, i: number) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -82,7 +82,7 @@ export function WorkModal({ c, onClose, initialTab = 'overview' }: { c: Case; on
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'Tab' && panel.current) {
-        const f = panel.current.querySelectorAll<HTMLElement>('a[href], button');
+        const f = [...panel.current.querySelectorAll<HTMLElement>('a[href], button')].filter((el) => el.getClientRects().length);
         const first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
@@ -132,7 +132,7 @@ export function WorkModal({ c, onClose, initialTab = 'overview' }: { c: Case; on
               role="tab"
               id={`wm-tab-${k}`}
               aria-selected={tab === k}
-              aria-controls="wm-panel"
+              aria-controls={`wm-panel-${k}`}
               tabIndex={tab === k ? 0 : -1}
               className={tab === k ? 'is-active' : ''}
               onClick={() => setTab(k)}
@@ -143,13 +143,14 @@ export function WorkModal({ c, onClose, initialTab = 'overview' }: { c: Case; on
           ))}
         </div>
 
-        <div className="wm__body" ref={body} id="wm-panel" role="tabpanel" aria-labelledby={`wm-tab-${tab}`} key={tab}>
-          {tab === 'overview' ? (
+        {tabs.map((k) => (
+        <div key={k} className="wm__body" id={`wm-panel-${k}`} role="tabpanel" aria-labelledby={`wm-tab-${k}`} hidden={tab !== k}>
+          {k === 'overview' ? (
             <div className="wm__ov">
               {(() => {
                 const blocks = blocksFor(c);
                 const [lead, ...rest] = blocks;
-                const show = (b: Block, i: number, eager = false) =>
+                const show = (b: Block, eager = false) =>
                   b.kind === 'wide' ? (
                     <figure key={b.shot.src} className="wm__shot">
                       <Img shot={b.shot} eager={eager} />
@@ -163,7 +164,7 @@ export function WorkModal({ c, onClose, initialTab = 'overview' }: { c: Case; on
                 const status = c.facts.find(([k]) => k === 'Status' || k === 'Type')?.[1];
                 return (
                   <>
-                    {lead && <div className="wm__lead">{show(lead, 0, true)}</div>}
+                    {lead && <div className="wm__lead">{show(lead, true)}</div>}
 
                     <dl className="wm__strip">
                       {role && <div><dt>My role</dt><dd>{role}</dd></div>}
@@ -195,7 +196,7 @@ export function WorkModal({ c, onClose, initialTab = 'overview' }: { c: Case; on
                     {rest.length > 0 && (
                       <>
                         <h3 className="wm__gal-h">Screens</h3>
-                        <div className="wm__gallery">{rest.map((b, i) => show(b, i))}</div>
+                        <div className="wm__gallery">{rest.map((b) => show(b))}</div>
                       </>
                     )}
                   </>
@@ -204,22 +205,23 @@ export function WorkModal({ c, onClose, initialTab = 'overview' }: { c: Case; on
             </div>
           ) : (
             <div className="wm__doc">
-              {tab === 'process' && (
+              {k === 'process' && (
                 <section className="wm__sec wm__brief">
                   <div><h3 className="wm__sec-h">Problem</h3><p>{c.brief.problem}</p></div>
                   <div><h3 className="wm__sec-h">What I did</h3><p>{c.brief.did}</p></div>
                   {c.myCall && c.myPart && <div><h3 className="wm__sec-h">My part</h3><p>{c.myPart}</p></div>}
                 </section>
               )}
-              {c.sections.filter((x) => GROUP[x.kind] === tab).map((x) => (
+              {c.sections.filter((x) => GROUP[x.kind] === k).map((x) => (
                 <section key={x.title} className="wm__sec">
-                  {x.title !== TAB_LABEL[tab] && x.title !== 'Outcome' && x.kind !== 'leadership' && x.kind !== 'build' && <h3 className="wm__sec-h">{x.title}</h3>}
+                  {x.title !== TAB_LABEL[k] && x.title !== 'Outcome' && x.kind !== 'leadership' && x.kind !== 'build' && <h3 className="wm__sec-h">{x.title}</h3>}
                   <Body s={x} />
                 </section>
               ))}
             </div>
           )}
         </div>
+        ))}
       </div>
     </div>
   );

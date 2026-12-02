@@ -6,6 +6,7 @@
 
 import { useEffect } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
+import { isPopup } from './popup';
 
 const INSTANT = { behavior: 'instant' as ScrollBehavior };
 const storeKey = (key: string, path: string) => `scroll:${key}:${path}`;
@@ -55,16 +56,6 @@ function focusEl(el: HTMLElement | null) {
   el.focus({ preventScroll: true });
 }
 
-/** Smooth in-page jump used by "See the work" and "On this page" links. */
-export function jumpTo(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant' });
-  history.replaceState(history.state, '', `#${id}`);
-  focusEl(el.querySelector<HTMLElement>('h2') ?? el);
-}
-
 export function useRouteScroll() {
   const { key, pathname, hash } = useLocation();
   const type = useNavigationType();
@@ -93,8 +84,8 @@ export function useRouteScroll() {
   }, []);
 
   useEffect(() => {
-    // The résumé is a popup: leave the page behind it where it is.
-    if (pathname.replace(/\/+$/, '') === '/resume') return;
+    // Popups leave the page behind them where it is.
+    if (isPopup(pathname)) return;
     current = storeKey(key, pathname);
     const done = () => { frozen = false; firstLoad = false; save(); };
     const id = decodeURIComponent(hash.slice(1));

@@ -6,7 +6,7 @@ import SCREENS from './screens.json';
 const img = (name: string) => `/img/${name}.webp`;
 
 export type Shot = { src: string; w: number; h: number; alt: string };
-export type Stat = { n: string; label: string; source: string };
+type Stat = { n: string; label: string; source: string };
 export type Callout = { label: string; text: string };
 
 export type Decision = {
@@ -41,37 +41,23 @@ export type Section =
   | { kind: 'outcome'; title: string; outcome: Outcome }
   | { kind: 'results'; title: string; status: Callout; listLabel: string; items: string[]; callouts?: Callout[] };
 
-export type Tier = 'deep' | 'medium' | 'concept' | 'design';
-
 export type Case = {
   slug: string;
-  num: string;
-  tier: Tier;
   name: string;
   title: string;
-  accent: string; // the part of the title set in Newsreader italic
   summary: string;
   facts: [string, string][];
   brief: { problem: string; did: string; result: Stat };
-  cover: { phones: Shot[] } | { wide: Shot; gauge?: { n: string; label: string; fill: number } };
+  cover: { phones: Shot[] } | { wide: Shot };
   sections: Section[];
-  card: { result: string; line: string; meta: string };
-  /** Homepage card, built for a recruiter's first scan: what, role, status, one sourced result, one proof point. */
-  tile: { eyebrow: string; stat: { n: string; label: string }; pills: { text: string; tone: 'live' | 'line' | 'draft' }[]; role: string };
+  /** The result named in the work tile's text for screen readers. */
+  tile: { stat: { n: string; label: string } };
   /** The decision that was the designer's own call — only where that is documented. */
   myCall?: string;
   /** Live product URL, for products I built that are live. */
   live?: string;
   /** What was the designer's own work in a team project, restated from the case study's role section. */
   myPart?: string;
-  next: string;
-};
-
-export const TIER_TAG: Record<Tier, string> = {
-  deep: 'Shipped work',
-  medium: 'Own product',
-  concept: 'Own product · concept',
-  design: 'Own product · in design',
 };
 
 const phone = (name: string, alt: string): Shot => ({ src: img(name), w: 390, h: 844, alt });
@@ -95,11 +81,8 @@ export const profile = {
 export const cases: Case[] = [
   {
     slug: 'tello',
-    num: '01',
-    tier: 'deep',
     name: 'tello.ai',
     title: 'A plan in 2.8 minutes, not 15.',
-    accent: '2.8 minutes',
     summary:
       'An agentic assistant for Verizon’s Total Wireless. The plan-selection conversation was A/B tested and is now live on the Total Wireless site. The activation flow — one conversation instead of a 12+ screen form, reading the IMEI, SIM and PIN off the box with the camera — was prototyped, not tested.',
     facts: [
@@ -203,20 +186,15 @@ export const cases: Case[] = [
         ],
       },
     ],
-    tile: { eyebrow: 'tello.ai · Verizon · Total Wireless', stat: { n: '+7%', label: 'Conversion · A/B test' }, pills: [{ text: 'Live on Total Wireless', tone: 'live' }, { text: '5× faster plan selection', tone: 'line' }], role: 'Experience Designer II · 2025 · team result' },
-    card: { result: '+7% conversion', line: 'A plan in 2.8 minutes, not 15.', meta: 'Plan selection A/B tested and live · Activation prototyped' },
+    tile: { stat: { n: '+7%', label: 'Conversion · A/B test' } },
     myCall: 'I proposed a guided agent instead of an open chat: one question at a time, plans as cards, every choice pinned — trading a free-form first turn for a path nobody gets lost on.',
     myPart: 'I wrote the conversation before any screen existed, then designed the stepper, rich cards and three scan flows (20+ states) that cut the steps a customer takes.',
-    next: 'bang-olufsen',
   },
   {
     slug: 'darpan',
     live: 'https://darpan-ai.com',
-    num: '06',
-    tier: 'medium',
     name: 'DarpanAI',
     title: 'From an idea to a finished reel, with no editing.',
-    accent: 'no editing.',
     summary:
       'DarpanAI is an AI video director for everyday creators in India. Say what your video is about in Hindi, Hinglish or English; it plans the shots, coaches you out loud, scores every take and edits the reel for you.',
     facts: [
@@ -339,18 +317,13 @@ export const cases: Case[] = [
         ],
       },
     ],
-    tile: { eyebrow: 'DarpanAI · AI video director', stat: { n: '65', label: 'Creators in 2 weeks' }, pills: [{ text: 'Live · 6 paying creators', tone: 'live' }, { text: '32 reels finished', tone: 'line' }], role: 'Founder & product designer · 2026' },
-    card: { result: '6 paying creators', line: 'An AI video director that plans, coaches and edits.', meta: 'Independent · 0 → 1 · Live' },
+    tile: { stat: { n: '65', label: 'Creators in 2 weeks' } },
     myCall: 'I decided Darpan starts from the creator’s own words rather than a template, and that editing is fully automatic — trading fine control for finished reels.',
-    next: 'relayos',
   },
   {
     slug: 'bang-olufsen',
-    num: '02',
-    tier: 'deep',
     name: 'Bang & Olufsen',
     title: 'Shaping sound by feel, not by equaliser.',
-    accent: 'by feel,',
     summary:
       'A new in-vehicle audio interaction model for Audio by Bang & Olufsen, shipped in Hyundai and Skoda vehicles: one feel-based gesture instead of three layers of sliders, AI tuning in plain words, and sign-in with a single QR code.',
     facts: [
@@ -364,7 +337,7 @@ export const cases: Case[] = [
       did: 'Designed one feel-based gesture, AI tuning in plain words and one-QR sign-in, then tested it in the car.',
       result: { n: '−40%', label: 'interaction time; navigation from 3 layers to 1', source: 'In-car prototype sessions · 98 participants' },
     },
-    cover: { wide: wide('bo-beosonic', 2400, 1500, 'Beosonic: one dot on two feel-based axes'), gauge: { n: '−40%', label: 'Interaction time', fill: 40 } },
+    cover: { wide: wide('bo-beosonic', 2400, 1500, 'Beosonic: one dot on two feel-based axes') },
     sections: [
       {
         kind: 'lede',
@@ -462,20 +435,15 @@ export const cases: Case[] = [
         ],
       },
     ],
-    tile: { eyebrow: 'Audio by Bang & Olufsen · HARMAN', stat: { n: '−40%', label: 'Interaction time' }, pills: [{ text: 'Shipped in Hyundai & Skoda', tone: 'live' }, { text: '98 in-car participants', tone: 'line' }], role: 'Experience Designer · 2024' },
-    card: { result: '−40% interaction time', line: 'Shaping in-car sound by feel, not equaliser.', meta: 'Shipped in Hyundai and Skoda vehicles' },
+    tile: { stat: { n: '−40%', label: 'Interaction time' } },
     myCall: 'When an engineer wanted to keep the traditional equaliser, I proposed testing both against the same tasks instead of arguing — and the team prototyped one gesture-based control, with the advanced settings kept within reach. In testing it cut interaction time 40% against the 3-layer model, and it shipped.',
     myPart: 'I designed Beosonic, AI sound tuning and the QR sign-in, then tested them in the car with live sound and light, and fed six fixes back into the spec.',
-    next: 'harman-kardon',
   },
   {
     slug: 'bracket',
     live: 'https://use-bracket.com',
-    num: '05',
-    tier: 'medium',
     name: 'Bracket',
     title: 'An AI memory people can trust.',
-    accent: 'trust.',
     summary:
       'An AI memory for freelancers and small teams. It detects decisions — scope, dates, prices — inside email and Slack threads, then asks a human before updating anything.',
     facts: [
@@ -569,18 +537,13 @@ export const cases: Case[] = [
         },
       },
     ],
-    tile: { eyebrow: 'Bracket · AI memory for small teams', stat: { n: '#9', label: 'On Product Hunt' }, pills: [{ text: 'Live · v0.4', tone: 'live' }, { text: '90% of review items accepted', tone: 'line' }], role: 'Founder & product designer · 2026' },
-    card: { result: 'Live · v0.4', line: 'An AI memory people can trust.', meta: 'Independent · Live' },
+    tile: { stat: { n: '#9', label: 'On Product Hunt' } },
     myCall: 'I ruled out auto-applying AI-detected changes: nothing changes without one deliberate click, until real accept rates earn automation category by category.',
-    next: 'darpan',
   },
   {
     slug: 'harman-kardon',
-    num: '03',
-    tier: 'deep',
     name: 'Harman Kardon',
     title: 'Making sound you can see.',
-    accent: 'you can see.',
     summary:
       'One Audio, a connected multi-device audio experience for Harman Kardon — one app across five in-car display formats. Showcased in HARMAN’s AutoOne cockpit at CES 2024, then shipped in BMW and Subaru vehicles.',
     facts: [
@@ -594,7 +557,7 @@ export const cases: Case[] = [
       did: 'Made seats, moods and light the interface, and wrote rules so one app reflows to five in-car displays.',
       result: { n: '65%', label: 'faster device setup in prototype usability testing', source: 'Prototype validation · ~2,000 US participants' },
     },
-    cover: { wide: wide('oa-hero', 1920, 1080, 'One Audio home screen with Seatsonic: seats rendered in 3D with their speakers'), gauge: { n: '65%', label: 'Faster setup', fill: 65 } },
+    cover: { wide: wide('oa-hero', 1920, 1080, 'One Audio home screen with Seatsonic: seats rendered in 3D with their speakers') },
     sections: [
       {
         kind: 'lede',
@@ -667,18 +630,13 @@ export const cases: Case[] = [
         ],
       },
     ],
-    tile: { eyebrow: 'One Audio · Harman Kardon · HARMAN', stat: { n: '65%', label: 'Faster setup · prototype test' }, pills: [{ text: 'Shipped in BMW & Subaru', tone: 'live' }, { text: 'Shown at CES 2024', tone: 'line' }], role: 'Associate Experience Designer · 2024' },
-    card: { result: '', line: '65% faster device setup in prototype usability testing.', meta: 'CES 2024 · Shipped in BMW and Subaru vehicles' },
+    tile: { stat: { n: '65%', label: 'Faster setup · prototype test' } },
     myPart: 'I treated the 15-step CES demo as the user journey, wrote the adaptation rules that let one app reflow across five in-car display formats, and ran the ~2,000-participant validation with a UX researcher.',
-    next: 'plug',
   },
   {
     slug: 'relayos',
-    num: '07',
-    tier: 'concept',
     name: 'RelayOS',
     title: 'One voice note to recover a delayed order.',
-    accent: 'delayed order.',
     summary:
       'A concept for Indian manufacturers. When an order slips, the owner sends one WhatsApp voice note. RelayOS calls the supplier, transporter and floor in their own languages, connects what each says, and sends back one recovery plan to approve.',
     facts: [
@@ -779,22 +737,13 @@ export const cases: Case[] = [
         ],
       },
     ],
-    tile: { eyebrow: 'RelayOS · Voice AI for manufacturers', stat: { n: '46', label: 'Screens · full handoff' }, pills: [{ text: 'Concept · not shipped', tone: 'draft' }, { text: 'Hindi · Tamil · Telugu', tone: 'line' }], role: 'Independent concept' },
-    card: {
-      result: '',
-      line: 'Voice AI that recovers a delayed order from one WhatsApp voice note — calling suppliers, transporters and the floor in their own languages.',
-      meta: 'Concept — not shipped',
-    },
+    tile: { stat: { n: '46', label: 'Screens · full handoff' } },
     myCall: 'I kept the owner inside WhatsApp and ruled that the AI never agrees a price — every money decision waits for the owner’s tap.',
-    next: 'tello',
   },
   {
     slug: 'plug',
-    num: '04',
-    tier: 'design',
     name: 'Plug',
     title: 'Every overpayment, recovered.',
-    accent: 'recovered.',
     summary:
       'An AI recovery platform for finance teams, in design. Plug checks every payment for duplicate payments and unused vendor credits, explains each finding with its evidence, and recovers the money from the vendor only after a person approves. It charges 15% of what comes back, and nothing if nothing does.',
     facts: [
@@ -993,14 +942,8 @@ export const cases: Case[] = [
         ],
       },
     ],
-    tile: { eyebrow: 'Plug · AI overpayment recovery', stat: { n: '39', label: 'Screens · 7 flows' }, pills: [{ text: 'In design · launching 14 Jan 2027', tone: 'draft' }, { text: 'Paid only from what it recovers', tone: 'line' }], role: 'Founder & product designer · 2026' },
-    card: {
-      result: '',
-      line: 'An AI that finds what a company overpaid its vendors and recovers it — and is only paid once the money is back.',
-      meta: 'In design · launching 14 Jan 2027',
-    },
+    tile: { stat: { n: '39', label: 'Screens · 7 flows' } },
     myPart: 'I owned the journeys, interface, design system and states — 39 screens and the finding lifecycle — working with AI agents for product, architecture, engineering and content.',
-    next: 'bracket',
   },
 ];
 
@@ -1051,28 +994,11 @@ for (const c of cases) {
 export const getCase = (slug?: string) => cases.find((c) => c.slug === slug);
 
 export const home = {
-  meta: [
-    ['Role', 'Experience Designer II, Verizon'],
-    ['Before', 'HARMAN, 2022–2025'],
-    ['Focus', 'AI, conversational, in-car'],
-    ['Experience', '4.5+ years'],
-  ] as [string, string][],
   sub: 'Experience Designer II at Verizon, previously HARMAN. 4.5+ years connecting design, engineering and business: agentic AI measured in A/B tests, in-car audio shipped in Hyundai, Skoda, BMW and Subaru vehicles, and my own AI products with paying users.',
-  stats: [
-    { n: '+7%', label: 'conversion on tello.ai', source: 'A/B test · 2,400 users', to: 'tello' },
-    { n: '−40%', label: 'in-car audio interaction time', source: 'In-car prototype · 98 participants', to: 'bang-olufsen' },
-    { n: 'CES', label: 'Harman Kardon One Audio, then BMW and Subaru', source: 'Shown at CES 2024 · shipped', to: 'harman-kardon' },
-    { n: '0→1', label: 'DarpanAI, live with paying users', source: 'Live since Oct 2026', to: 'darpan' },
-  ],
   cards: {
     tello: [tall('tello-plans', ''), tall('tello-phones', ''), tall('tello-scan', ''), tall('tello-pin', '')],
     darpan: [phone('darpan-plan', ''), phone('darpan-report', ''), phone('darpan-ready', '')],
   },
-  principles: [
-    ['Business', 'I start from the number that matters.', 'Every case study says what moved, and how it was measured.'],
-    ['Technology', 'I design inside real constraints.', 'WhatsApp’s button limits, five in-car displays, Indic scripts 40% longer.'],
-    ['Execution', 'I see work through to the build.', 'tello.ai’s plan selection is live on Total Wireless; I reviewed every One Audio build through to production; DarpanAI and Bracket are live with users.'],
-  ] as [string, string, string][],
 };
 
 export const about = {
@@ -1087,24 +1013,6 @@ export const about = {
     ['Location', 'Hyderabad, India'],
     ['Time zone', 'IST (GMT+5:30)'],
   ] as [string, string][],
-  title: 'I care about why it matters, how it’s built, and whether it ships.',
-  accent: 'ships.',
-  paragraphs: [
-    profile.summary,
-    'At Verizon I design agentic AI that is judged by conversion. At HARMAN I designed in-car experiences for Harman Kardon, Hyundai and Bang & Olufsen — work that has to hold up at arm’s length, across five displays, in a moving car.',
-    'On my own I build AI products end to end: Bracket is live in v0.4, DarpanAI is an AI video director that 65 creators signed up for in its first two weeks, RelayOS is a voice-AI concept for Indian manufacturers, and Plug, an AI that recovers overpayments for finance teams, is in design.',
-    'At Verizon I own UX and design-system work on my team, and for about eight months I have guided two junior designers: reviewing their work and setting what to design and how.',
-    'I work closest with engineers and partners where design meets the build. On One Audio I reviewed every build side by side with the design and logged fixes through to production. With Bang & Olufsen, each section of the design was approved with them before it moved on, and testing in the car fed six fixes back into the spec. On RelayOS I specified loading, empty, error and offline states for every surface, so engineering never had to guess.',
-  ],
-  disagreement: {
-    where: 'Audio by Bang & Olufsen · Hyundai, Skoda · HARMAN',
-    title: 'Testing both options instead of arguing for one',
-    paragraphs: [
-      'On the Audio by Bang & Olufsen experience, an engineer wanted to keep the traditional equaliser: familiar, technically straightforward and precise. My concern was that layers of settings add cognitive load when a driver needs a quick adjustment.',
-      'Rather than argue over visual preferences, I proposed evaluating both approaches against the same tasks: find a setting, adjust the sound, return to the main screen. The team agreed to prototype a simpler gesture-based control while keeping access to advanced controls.',
-      'What I took from it: disagreements become productive when the team weighs user outcomes and technical constraints together, instead of defending individual solutions.',
-    ],
-  },
   employment: [
     {
       role: 'Experience Designer II',
@@ -1155,23 +1063,6 @@ export const about = {
       ],
     },
   ] as { role: string; company: string; logo: 'verizon' | 'harman'; dates: string; start: string; end: string | null; place: string; bullets: string[] }[],
-  experience: [
-    ['2025 – Now', 'Experience Designer II', 'Verizon', 'Hyderabad'],
-    ['2024 – 2025', 'Experience Designer', 'HARMAN International', 'Bengaluru'],
-    ['2022 – 2024', 'Associate Experience Designer', 'HARMAN International', 'Bengaluru'],
-  ] as [string, string, string, string][],
-  independent: [
-    ['bracket', 'An AI memory people can trust', 'Live since Oct 2026'],
-    ['darpan', 'An AI video director in your pocket', 'Live · 6 paying creators'],
-    ['relayos', 'Voice AI that recovers delayed orders', 'Not shipped'],
-    ['plug', 'AI that recovers overpayments to vendors', 'In design'],
-  ] as [string, string, string][],
-  habits: [
-    ['One Audio', 'Design for the real moment of use', 'At CES, the demo script was the user journey.'],
-    ['tello.ai', 'Write the conversation first', 'Script the turns before drawing a screen.'],
-    ['Bracket', 'Humans control change', 'AI proposes; people decide. Always with receipts.'],
-    ['One Audio', 'Shipping is a design job', 'Review every build side by side, down to the pixel.'],
-  ] as [string, string, string][],
   education: ['2018 – 2022', 'B.Tech, Electrical & Electronics Engineering', 'United College of Engineering & Research, Prayagraj'],
 };
 

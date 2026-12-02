@@ -1,8 +1,8 @@
-import { useCallback, useState } from 'react';
-import { cases, type Case } from './content';
+import { Link } from 'react-router-dom';
+import { cases } from './content';
+import { usePopupState } from './popup';
 import { ProfilePage, Tile } from './Profile';
 import { useReveal } from './ui';
-import { WorkModal } from './WorkModal';
 import { Posts } from './PostFeed';
 
 const bySlug = (s: string) => cases.find((c) => c.slug === s)!;
@@ -16,7 +16,8 @@ const BUILT = [
 ];
 
 /** Live AI products I designed and built myself, plus this site: Agoda-style show-and-tell. */
-function Built({ onOpen }: { onOpen: (c: Case) => void }) {
+function Built() {
+  const popup = usePopupState();
   return (
     <section className="built" aria-labelledby="built-h">
       <div className="built__head">
@@ -37,7 +38,7 @@ function Built({ onOpen }: { onOpen: (c: Case) => void }) {
               <ul className="built__stats">{b.stats.map((s) => <li key={s}>{s}</li>)}</ul>
               <p className="built__links">
                 <a href={b.live} target="_blank" rel="noreferrer">{b.live.replace('https://', '')} <span aria-hidden="true">↗</span></a>
-                <button type="button" onClick={() => onOpen(bySlug(b.slug))}>How I built it</button>
+                <Link to={`/work/${b.slug}`} state={{ ...popup, tab: 'build' }}>How I built it</Link>
               </p>
             </div>
           </article>
@@ -67,21 +68,15 @@ function Empty({ title, text }: { title: string; text: string }) {
 
 export default function Home({ tab = 'work' }: { tab?: 'work' | 'posts' | 'reviews' }) {
   useReveal(tab);
-  const [open, setOpen] = useState<Case | null>(null);
-  const [openTab, setOpenTab] = useState<'overview' | 'build'>('overview');
-  const close = useCallback(() => setOpen(null), []);
-  const openCase = useCallback((c: Case) => { setOpenTab('overview'); setOpen(c); }, []);
-  const openBuild = useCallback((c: Case) => { setOpenTab('build'); setOpen(c); }, []);
   return (
     <ProfilePage className={`pf--${tab}`}>
       {tab === 'work' && (
         <>
-          <Built onOpen={openBuild} />
+          <Built />
           <h2 className="sr-only">Work</h2>
           <div className="wgrid">
-            {ORDER.map((s) => <Tile key={s} c={bySlug(s)} onOpen={openCase} />)}
+            {ORDER.map((s) => <Tile key={s} c={bySlug(s)} />)}
           </div>
-          {open && <WorkModal c={open} onClose={close} initialTab={openTab} />}
         </>
       )}
       {tab === 'posts' && <Posts />}

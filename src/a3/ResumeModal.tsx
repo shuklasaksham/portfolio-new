@@ -1,9 +1,10 @@
 // The résumé as a popup over the profile, built like the project preview (WorkModal):
 // same header, tabs and blocks. The one-page PDF is printed from /resume/print.
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { HarmanLogo, TOOL_ICONS, VerizonLogo } from './brand';
 import { about, profile, resume } from './content';
+import { usePopupState, type PopupState } from './popup';
 
 const RESUME_PDF = '/Saksham-Shukla-Resume.pdf';
 
@@ -19,6 +20,7 @@ function Role({ role, when, bullets, logo }: { role: string; when: string; bulle
   const [title, company] = split(role);
   const name = productName(company);
   const slugs = PRODUCT_SLUGS[name];
+  const popup = usePopupState();
   return (
     <article className="rs__role">
       <header className="rs__rh">
@@ -36,7 +38,7 @@ function Role({ role, when, bullets, logo }: { role: string; when: string; bulle
       <ul className="rs__list">{bullets.map((b) => <li key={b}>{b}</li>)}</ul>
       {slugs && (
         <p className="rs__links">
-          {slugs.map((s) => <Link key={s} to={`/work/${s}`}>{slugs.length > 1 ? `${s === 'plug' ? 'Plug' : 'RelayOS'} case study` : 'Case study'} <span aria-hidden="true">→</span></Link>)}
+          {slugs.map((s) => <Link key={s} to={`/work/${s}`} state={popup}>{slugs.length > 1 ? `${s === 'plug' ? 'Plug' : 'RelayOS'} case study` : 'Case study'} <span aria-hidden="true">→</span></Link>)}
         </p>
       )}
     </article>
@@ -47,7 +49,11 @@ export function ResumeModal({ onClose }: { onClose: () => void }) {
   const panel = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const body = useRef<HTMLDivElement>(null);
-  const [tab, setTab] = useState<TabKey>('experience');
+  // The open tab lives in the history entry, so Back from a case study returns to it.
+  const { state } = useLocation() as { state: PopupState | null };
+  const navigate = useNavigate();
+  const tab = TABS.find(([k]) => k === state?.tab)?.[0] ?? 'experience';
+  const setTab = (k: TabKey) => navigate('/resume', { replace: true, state: { ...state, tab: k } });
 
   useEffect(() => { if (body.current) body.current.scrollTop = 0; }, [tab]);
 

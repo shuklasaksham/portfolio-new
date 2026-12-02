@@ -1,21 +1,21 @@
 // Profile layout shared by the home tabs (Work, Posts, Reviews) and About:
 // who I am and the reel on top, then tabs.
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { home, profile, type Case, type Shot } from './content';
+import { Link, NavLink } from 'react-router-dom';
+import { profile, type Case } from './content';
 import { GmailIcon, InstagramIcon, LinkedInIcon, PinIcon, ResumeIcon } from './brand';
-import { Accent, Img } from './ui';
+import { usePopupState } from './popup';
 
 const MAILTO = `mailto:${profile.email}`;
 
-type StatDef = { value: number; label: string; pad?: number; decimals?: number; suffix?: string };
-export const STATS: StatDef[] = [
+type StatDef = { value: number; label: string; decimals?: number; suffix?: string };
+const STATS: StatDef[] = [
   { value: 3, label: 'Shipped work' },
   { value: 4, label: 'Own products' },
   { value: 4.5, decimals: 1, suffix: '+', label: 'Years' },
 ];
 const show = (d: StatDef, v: number) =>
-  (d.decimals ? v.toFixed(d.decimals) : String(Math.round(v)).padStart(d.pad ?? 1, '0')) + (d.suffix ?? '');
+  (d.decimals ? v.toFixed(d.decimals) : String(Math.round(v))) + (d.suffix ?? '');
 
 /**
  * Three numbers on a small dark card. The page arrives with the final values; after it
@@ -53,13 +53,13 @@ function Stats() {
 }
 
 export function Socials() {
-  const location = useLocation();
+  const popup = usePopupState();
   return (
     <span className="pf__icons">
       <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="pf__icon pf__icon--li"><LinkedInIcon /></a>
       <a href={profile.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="pf__icon pf__icon--ig"><InstagramIcon /></a>
       <a href={MAILTO} aria-label="Email" className="pf__icon pf__icon--mail"><GmailIcon /></a>
-      <Link to="/resume" state={{ bg: location }} aria-label="Résumé" className="pf__icon pf__icon--cv"><ResumeIcon /></Link>
+      <Link to="/resume" state={popup} aria-label="Résumé" className="pf__icon pf__icon--cv"><ResumeIcon /></Link>
     </span>
   );
 }
@@ -93,7 +93,7 @@ function Reel() {
   );
 }
 
-export function ProfileHead() {
+function ProfileHead() {
   return (
     <section className="pf__head wrap">
       <div className="pf__id">
@@ -126,7 +126,7 @@ const TABS = [
   ['About', '/about'],
 ] as const;
 
-export function ProfileTabs() {
+function ProfileTabs() {
   return (
     <div className="pf__bar wrap">
       <nav className="pf__tabs" aria-label="Profile">
@@ -154,40 +154,11 @@ export function ProfilePage({ children, className = '' }: { children: ReactNode;
 
 /* ---------- work tile ---------- */
 
-function TileMedia({ c }: { c: Case }) {
-  if (c.slug === 'tello' || c.slug === 'darpan') {
-    const shots: Shot[] = home.cards[c.slug].slice(0, 3);
-    return (
-      <span className="tile__media tile__media--phones" aria-hidden="true">
-        {shots.map((s) => <Img key={s.src} shot={{ ...s, alt: '' }} />)}
-      </span>
-    );
-  }
-  if ('wide' in c.cover) {
-    return (
-      <span className="tile__media tile__media--wide" aria-hidden="true">
-        <Img shot={{ ...c.cover.wide, alt: '' }} />
-      </span>
-    );
-  }
-  return null;
-}
-
-/** A work tile: the project's cover image, linking to its case study. */
-export function Tile({ c, onOpen }: { c: Case; onOpen?: (c: Case) => void }) {
+/** A work tile: the project's cover image, opening its case study popup. */
+export function Tile({ c }: { c: Case }) {
   const t = c.tile;
   return (
-    <Link
-      to={`/work/${c.slug}`}
-      className="wtile wtile--cover"
-      data-rv
-      onClick={(e) => {
-        // A plain click opens the preview; Ctrl/Cmd/Shift/middle-click still open the case study.
-        if (!onOpen || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        e.preventDefault();
-        onOpen(c);
-      }}
-    >
+    <Link to={`/work/${c.slug}`} state={usePopupState()} className="wtile wtile--cover" data-rv>
       <picture>
         <source media="(max-width: 639px)" srcSet={`/img/covers/m/${c.slug}.webp`} width={1080} height={1180} />
         <img src={`/img/covers/${c.slug}.webp`} width={1200} height={900} loading="lazy" decoding="async" alt="" />

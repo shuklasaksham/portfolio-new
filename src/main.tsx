@@ -4,6 +4,10 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import './a3/a3.css';
 
+// A reload is a fresh visit: forget which page was behind a popup, so the first render
+// matches the pre-rendered HTML.
+if (history.state?.usr) history.replaceState({ ...history.state, usr: null }, '');
+
 const root = document.getElementById('root')!;
 const app = (
   <StrictMode>
