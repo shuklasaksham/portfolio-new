@@ -26,6 +26,90 @@ const img = (name: string, w: number, h: number, alt: string): Shot => ({ src: `
 
 export const posts: Post[] = [
   {
+    id: 'tello-script-first',
+    date: '2026-12-15',
+    slug: 'tello',
+    title: 'Write the conversation before the screens',
+    body: `For tello.ai, I wrote the conversation before I drew a single screen 💬
+
+tello is an agentic assistant for Verizon’s Total Wireless. It replaces a 12-screen form with one guided conversation.
+
+Writing the dialogue first made the hard questions obvious early:
+• What does the agent ask, and in what order?
+• What happens when someone answers something we didn’t expect?
+• Which answers need a card instead of a sentence?
+
+The design came straight out of the script: one question at a time, plans arriving as cards, every choice pinned so nobody has to scroll back, and “ask anything” always available.
+
+The plan-selection flow went to an A/B test with 2,400 users: plan selection dropped from 15 minutes to 2.8, and conversion rose 7%.
+
+If your product talks, the script is the wireframe.`,
+    shot: p('/img/p/tello/02-plan-cards.webp'),
+  },
+  {
+    id: 'ai-autonomy',
+    date: '2026-12-08',
+    title: 'Let AI earn its autonomy',
+    body: `The question in agent design isn’t “can the AI do this?” It’s “has it earned the right to?” 🤝
+
+Autonomy works best as a ladder, unlocked one task at a time:
+1. Suggest: the AI points it out, you decide
+2. Draft: the AI prepares it, you edit and send
+3. Act with approval: the AI does it once you say yes
+4. Act and report: the AI just does it, and tells you after
+
+A few rules I design by:
+• The user moves the AI up the ladder, never the AI itself
+• It’s per task: trusted with meeting notes doesn’t mean trusted with invoices
+• Anything that affects people outside the team starts at step 1 or 2
+• Moving back down is always one tap
+
+Trust is built the same way with a new colleague. Start small, prove it, then hand over more.`,
+    shot: art('autonomy', 'An autonomy ladder: suggest, draft, act with approval, and act and report'),
+  },
+  {
+    id: 'plug-four-decisions',
+    date: '2026-12-01',
+    slug: 'plug',
+    title: 'Plug: four decisions, not two',
+    body: `A design decision from Plug I keep coming back to: approve or reject wasn’t enough ⚖️
+
+Plug finds duplicate payments and unused vendor credits for finance teams. Every finding needs a decision before Plug contacts a vendor.
+
+With only approve and reject, doubt turns into a rejection, and the reason is lost.
+
+So every finding offers four choices:
+• Approve
+• Reject, with a reason
+• Ask Plug a question
+• Dispute the amount
+
+Each one shows what happens next, including the fee, before you commit. Above a threshold ($10,000 by default), an approver decides.
+
+And every finding answers four questions first: how much, why, how sure, and what next.
+
+More choices on screen, in exchange for fewer wrong rejections. Launching 14 Jan 2027.`,
+    shot: img('plug-finding', 1440, 1347, 'Plug finding detail: two payments for the same invoice side by side, the evidence, and the decision panel'),
+  },
+  {
+    id: 'confirm-undo',
+    date: '2026-11-23',
+    title: 'Don’t ask “Are you sure?” Offer undo.',
+    body: `“Are you sure?” is the dialog everyone clicks through without reading. 🙈
+
+When people see a confirmation on every action, they learn to hit OK without reading. So the one time it matters, it’s ignored too.
+
+A better default:
+• Do the action straight away
+• Show what happened: “Archived 3 emails”
+• Offer Undo for a few seconds
+
+Keep confirmations for actions that truly can’t be reversed, like sending money or deleting an account. And make those specific: “Delete 12 invoices permanently”, not “Are you sure?”
+
+Undo respects people’s time. A confirmation should be rare enough to make them stop.`,
+    shot: art('undo', 'An “Are you sure?” dialog next to an “Archived 3 emails” toast with an Undo action'),
+  },
+  {
     id: 'showreel',
     date: '2026-11-16',
     title: 'My showreel',

@@ -90,6 +90,18 @@ const ARTS = {
     </div>
     <div class="aicard"><p class="ak">AI suggestion</p><p class="at">Launch date moved to 14 March</p><p class="ad">From Sarah’s email · Confidence: high</p><div class="eb"><span class="btn lime">Accept</span><span class="btn gh dk">Review source</span></div></div>`,
   },
+  undo: {
+    tone: 'light', eyebrow: 'UX · Confirm or undo', title: 'Don’t ask “Are you sure?”<br>Offer <em>undo.</em>',
+    body: `<div class="duo">
+      <div class="mock lt dlg"><p class="et">Are you sure?</p><p class="ed">This action cannot be undone.</p><div class="eb"><span class="btn gh">Cancel</span><span class="btn">OK</span></div><p class="cap">Asked every time, ignored every time</p></div>
+      <div class="mock lt tst"><div class="toast"><span>Archived 3 emails</span><b>Undo</b></div><p class="cap">Act now, reverse in one tap</p></div>
+    </div>`,
+  },
+  autonomy: {
+    tone: 'dark', eyebrow: 'AI UX · Autonomy', title: 'Let AI <em>earn</em><br>its autonomy.',
+    body: `<div class="ladder">${[['01', 'Suggest', 'You decide'], ['02', 'Draft', 'You edit and send'], ['03', 'Act with approval', 'You approve each one'], ['04', 'Act and report', 'You review after']].map(([n, k, d], i) => `<div class="rung" style="margin-top:${(3 - i) * 46}px"><span class="rn">${n}</span><b>${k}</b><span class="rd">${d}</span></div>`).join('')}</div>
+      <p class="note dk">Each step is unlocked per task, by the user, after the AI has been right.</p>`,
+  },
   microcopy: {
     tone: 'light', eyebrow: 'UX writing · Buttons', title: 'A button should say<br>what <em>happens next.</em>',
     body: `<div class="cols lt">
@@ -195,6 +207,20 @@ h1 em { font: italic 400 1.08em/1 Newsreader, serif; letter-spacing: -0.02em; co
 .aicard { position: absolute; right: 0; top: -40px; width: 470px; border-radius: 22px; background: #171e1a; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 30px 60px rgba(0,0,0,.4); padding: 28px; display: grid; gap: 8px; }
 .ak { font: 400 13px/1 'Geist Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #9ef0c6; }
 .at { font-weight: 500; font-size: 24px; letter-spacing: -0.02em; } .ad { color: #9aa59f; font-size: 16px; }
+/* undo */
+.dlg { justify-content: center; gap: 10px; }
+.dlg .eb { justify-content: flex-end; }
+.tst { align-items: center; justify-content: center; background: #f6f6f3; }
+.toast { display: flex; align-items: center; gap: 28px; padding: 18px 24px; border-radius: 16px; background: #0f1411; color: #fff; font-size: 19px; box-shadow: 0 20px 40px rgba(15,20,17,.25); }
+.toast b { font-weight: 600; color: #c8ff4d; }
+/* autonomy */
+.ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: start; }
+.rung { display: grid; gap: 8px; padding: 22px; border-radius: 20px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.rung:last-child { background: #c8ff4d; color: #0f1411; box-shadow: none; }
+.rn { font: 500 14px/1 'Geist Mono', monospace; color: #9ef0c6; }
+.rung:last-child .rn, .rung:last-child .rd { color: #33402f; }
+.rung b { font-weight: 500; font-size: 23px; letter-spacing: -0.02em; }
+.rd { font-size: 15px; color: #9aa59f; }
 `;
 
 const page = (a) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
