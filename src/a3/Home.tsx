@@ -13,8 +13,8 @@ const SHIPPED = ['tello', 'bang-olufsen', 'harman-kardon'];
 const IN_DESIGN = ['plug', 'relayos'];
 
 const BUILT = [
-  { slug: 'darpan', name: 'DarpanAI', what: 'AI video director for creators', live: 'https://darpan-ai.com', stats: ['65 creators in 2 weeks', '6 paying', '32 reels finished'] },
-  { slug: 'bracket', name: 'Bracket', what: 'AI memory for small teams', live: 'https://use-bracket.com', stats: ['#9 on Product Hunt', '90% of AI suggestions accepted'] },
+  { slug: 'darpan', name: 'DarpanAI', what: 'AI video director for creators, built with Claude Code', live: 'https://darpan-ai.com', stats: ['65 creators in 2 weeks', '6 paying', '32 reels finished'] },
+  { slug: 'bracket', name: 'Bracket', what: 'AI memory for small teams, built with Emergent and Claude Code', live: 'https://use-bracket.com', stats: ['#9 on Product Hunt', '90% of AI suggestions accepted'] },
 ];
 
 /** Live AI products I designed and built myself, plus this site: Agoda-style show-and-tell. */
@@ -23,7 +23,7 @@ function Built() {
   return (
     <section className="built" aria-labelledby="built-h">
       <div className="built__head">
-        <p className="built__eye">Built with Claude Code</p>
+        <p className="built__eye">Built with AI coding agents</p>
         <h2 id="built-h">I build what I design.</h2>
         <p className="built__sub">Live AI products I designed and built end to end: frontend, backend, AI and deployment.</p>
       </div>

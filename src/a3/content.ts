@@ -977,10 +977,10 @@ for (const c of cases) {
   c.sections.splice(at < 0 ? c.sections.length : at, 0, ...extra);
 }
 
-// What I built myself, with Claude Code, on the products that are live.
+// What I built myself, with AI coding agents, on the products that are live.
 const BUILD: Record<string, [string, string][]> = {
   bracket: [
-    ['Built end to end', 'I designed and built Bracket myself with Claude Code: the frontend, the backend, the AI that reads email and Slack threads, and deployment.'],
+    ['Built end to end', 'I designed and built Bracket myself with Emergent and Claude Code: the frontend, the backend, the AI that reads email and Slack threads, and deployment.'],
     ['Live and measured', 'Live at use-bracket.com since 1 Oct 2026 (v0.4). I track sign-ups, workspaces, connected sources and how many AI suggestions people accept: 90% over the last 30 days.'],
     ['A real product over a good demo', 'The impressive demo was auto-applying every change. I shipped one-click review instead; automation has to earn its way in from real accept rates.'],
     ['What the data changed', 'Only 1 of 15 workspaces is active and nobody finished the tour, so the next build is onboarding, not more features.'],
@@ -1014,7 +1014,7 @@ export const about = {
     'I’m a product designer with 4.5+ years of shipping AI, conversational and in-car products — at Verizon today, and at HARMAN before that.',
     'At Verizon I design tello.ai, the AI assistant on Total Wireless. I pushed for a guided agent instead of an open chat; in the team’s A/B test conversion rose 7%, and it is now live. I own UX and the design system on my team, and guide two junior designers.',
     'At HARMAN I designed in-car audio for Bang & Olufsen and Harman Kardon that now ships in Hyundai, Skoda, BMW and Subaru vehicles — tested in the car and with prototypes before launch.',
-    'Outside work I design and build my own AI products end to end with Claude Code: frontend, backend, AI and deployment. Bracket (use-bracket.com) reached #9 on Product Hunt, and DarpanAI (darpan-ai.com) has paying users.',
+    'Outside work I design and build my own AI products end to end with AI coding agents: frontend, backend, AI and deployment. Bracket (use-bracket.com) reached #9 on Product Hunt, and DarpanAI (darpan-ai.com) has paying users.',
     'I work best where design meets engineering: writing the rules, specifying every state and reviewing builds until they match. Based in Hyderabad (IST, GMT+5:30), and open to on-site, hybrid and remote roles.',
   ],
   details: [
