@@ -130,7 +130,7 @@ export function ResumeModal({ onClose }: { onClose: () => void }) {
                     <div><dt>Location</dt><dd>{profile.location}</dd></div>
                     <div><dt>Email</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
                     <div><dt>LinkedIn</dt><dd><a href={profile.linkedin} target="_blank" rel="noreferrer">{profile.linkedinLabel}</a></dd></div>
-                    <div className="wm__strip-result"><dt>Experience</dt><dd><b>4.5+</b> years · Verizon, HARMAN</dd></div>
+                    <div className="wm__strip-result"><dt>Experience</dt><dd><b>Nearly 5</b> years · Verizon, HARMAN</dd></div>
                   </dl>
                 </section>
                 <section className="rs__sec">

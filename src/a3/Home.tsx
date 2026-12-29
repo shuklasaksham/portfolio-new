@@ -7,8 +7,10 @@ import { Posts } from './PostFeed';
 
 const bySlug = (s: string) => cases.find((c) => c.slug === s)!;
 
-// Shipped company work first, then my own products and concepts.
-const ORDER = ['tello', 'bang-olufsen', 'harman-kardon', 'plug', 'bracket', 'darpan', 'relayos'];
+// Shipped company work first, then my live products (Built), then what is still in design.
+// Each project appears once.
+const SHIPPED = ['tello', 'bang-olufsen', 'harman-kardon'];
+const IN_DESIGN = ['plug', 'relayos'];
 
 const BUILT = [
   { slug: 'darpan', name: 'DarpanAI', what: 'AI video director for creators', live: 'https://darpan-ai.com', stats: ['65 creators in 2 weeks', '6 paying', '32 reels finished'] },
@@ -72,11 +74,15 @@ export default function Home({ tab = 'work' }: { tab?: 'work' | 'posts' | 'revie
     <ProfilePage className={`pf--${tab}`}>
       {tab === 'work' && (
         <>
+          <section className="wsec" aria-labelledby="shipped-h">
+            <h2 id="shipped-h" className="wsec__h">Shipped at Verizon and HARMAN</h2>
+            <div className="wgrid">{SHIPPED.map((s) => <Tile key={s} c={bySlug(s)} />)}</div>
+          </section>
           <Built />
-          <h2 className="sr-only">Work</h2>
-          <div className="wgrid">
-            {ORDER.map((s) => <Tile key={s} c={bySlug(s)} />)}
-          </div>
+          <section className="wsec" aria-labelledby="design-h">
+            <h2 id="design-h" className="wsec__h">Concepts in design</h2>
+            <div className="wgrid wgrid--2">{IN_DESIGN.map((s) => <Tile key={s} c={bySlug(s)} />)}</div>
+          </section>
         </>
       )}
       {tab === 'posts' && <Posts />}

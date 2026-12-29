@@ -40,11 +40,12 @@ export default function Resume() {
               <a href={profile.linkedin}>{profile.linkedinLabel}</a>
             </p>
           </header>
+          <p className="doc__avail">{resume.availability}</p>
           <p>{profile.summary}</p>
           <h3>Experience</h3>
           <Roles roles={resume.roles} />
-          <h3>Independent products</h3>
-          <Roles roles={resume.independent} />
+          <h3>Own products</h3>
+          <section className="doc__role"><ul>{resume.own.map((b) => <li key={b}>{b}</li>)}</ul></section>
           <h3>Skills</h3>
           {resume.skills.map(([k, v]) => <p key={k} className="doc__skill"><b>{k}:</b> {v}</p>)}
           <h3>Education</h3>

@@ -47,7 +47,8 @@ export type Case = {
   title: string;
   summary: string;
   facts: [string, string][];
-  brief: { problem: string; did: string; result: Stat };
+  /** `decision` is the call that shaped the work, in one or two short sentences. */
+  brief: { problem: string; decision: string; did: string; result: Stat };
   cover: { phones: Shot[] } | { wide: Shot };
   sections: Section[];
   /** The result named in the work tile's text for screen readers. */
@@ -75,7 +76,7 @@ export const profile = {
   siteLabel: 'sakshamshukla.com',
   location: 'Hyderabad, India',
   summary:
-    'Product designer with 4.5+ years on AI, conversational and in-car products at Verizon and HARMAN: an agentic assistant that lifted conversion 7% in an A/B test, and in-car audio shipped in Hyundai, Skoda, BMW and Subaru vehicles. I guide two junior designers and build my own AI products.',
+    'Product designer with nearly 5 years at Verizon and HARMAN. I simplify complex flows and test them with real users: a guided AI assistant that raised conversion 7% in the team’s A/B test, and in-car audio shipped in Hyundai, Skoda, BMW and Subaru vehicles. I guide two junior designers.',
 };
 
 export const cases: Case[] = [
@@ -92,7 +93,8 @@ export const cases: Case[] = [
       ['Status', 'Plan selection live on Total Wireless · activation prototyped'],
     ],
     brief: {
-      problem: 'Activation meant hunting for a 15-digit IMEI across 12+ form screens; choosing a plan took about 15 minutes.',
+      problem: 'Choosing a plan took about 15 minutes, and activating a phone meant finding a 15-digit IMEI across 12+ form screens.',
+      decision: 'I proposed a guided agent instead of an open chat: one question at a time, plans as cards, and every choice kept in view.',
       did: 'Proposed a guided agent instead of an open chat; with the team, designed its plan cards (A/B tested, now live) and a camera activation flow (prototype).',
       result: { n: '+7%', label: 'conversion, with plan selection 5× faster (15 → 2.8 min)', source: 'A/B test · 2,400 users · 4 weeks' },
     },
@@ -205,6 +207,7 @@ export const cases: Case[] = [
     ],
     brief: {
       problem: 'Everyday creators know what they want to say, not what to shoot — and most give up at editing.',
+      decision: 'I start from the creator’s own words instead of a template, and make the edit fully automatic.',
       did: 'Designed an AI director that plans five shots, coaches out loud, scores every take and edits the reel.',
       result: { n: '65', label: 'creators signed up; 6 subscribed at ₹299/month and 32 reels were finished', source: 'Admin dashboard · 5 Nov 2026' },
     },
@@ -334,6 +337,7 @@ export const cases: Case[] = [
     ],
     brief: {
       problem: 'Premium audio meant an equaliser three layers deep — meaningless to most drivers and distracting at speed.',
+      decision: 'When an engineer wanted to keep the equaliser, I proposed testing it against one feel-based gesture on the same tasks.',
       did: 'Designed one feel-based gesture, AI tuning in plain words and one-QR sign-in, then tested it in the car.',
       result: { n: '−40%', label: 'interaction time; navigation from 3 layers to 1', source: 'In-car prototype sessions · 98 participants' },
     },
@@ -454,6 +458,7 @@ export const cases: Case[] = [
     ],
     brief: {
       problem: 'Scope, date and price decisions get lost in email and Slack threads; nobody can say later who agreed to what.',
+      decision: 'I ruled out applying AI changes automatically. Nothing changes until a person approves it with one click.',
       did: 'Built an AI loop that detects changes, then asks a human before updating anything — with the source for every claim.',
       result: { n: '#9', label: 'on Product Hunt; live at v0.4', source: 'Product Hunt launch · 1 Oct 2026' },
     },
@@ -554,6 +559,7 @@ export const cases: Case[] = [
     ],
     brief: {
       problem: 'Premium audio hardware is invisible, and CES visitors get about six noisy minutes in the car.',
+      decision: 'Make seats, moods and light the interface, and write rules so one app fits five in-car displays.',
       did: 'Made seats, moods and light the interface, and wrote rules so one app reflows to five in-car displays.',
       result: { n: '65%', label: 'faster device setup in prototype usability testing', source: 'Prototype validation · ~2,000 US participants' },
     },
@@ -647,6 +653,7 @@ export const cases: Case[] = [
     ],
     brief: {
       problem: 'One late order means twenty phone calls in three languages, and no clear answer.',
+      decision: 'I kept the owner inside WhatsApp. The AI never agrees a price; every money decision waits for the owner’s tap.',
       did: 'Designed voice AI that calls everyone in their own language and returns one plan for the owner to approve.',
       result: { n: 'Concept', label: '46 screens, 5 prototype flows and a full engineering handoff', source: 'Not shipped · not validated with users' },
     },
@@ -754,6 +761,7 @@ export const cases: Case[] = [
     ],
     brief: {
       problem: 'Industry estimates put 0.8–2% of annual payments in error, and recovery audits typically take 4–6 months and keep 25–50% of what they find.',
+      decision: 'Show the evidence behind every finding, and never contact a vendor until a person approves.',
       did: 'Designed the whole product: onboarding, findings that explain themselves, a four-way decision, vendor recovery, bank-verified fees and every failure state.',
       result: { n: '39', label: 'desktop screens across 7 flows, with loading, empty, error and partial-data states', source: 'Figma · not built or tested yet' },
     },
@@ -1067,38 +1075,46 @@ export const about = {
 };
 
 export const resume = {
-  headline: 'Product Designer | AI, Conversational & Automotive UX',
+  headline: 'Product Designer | AI Products, Conversational UX, Design Systems',
+  availability: 'Open to relocation with visa sponsorship · 60-day notice period',
   roles: [
     {
       role: 'Experience Designer II · Verizon',
-      when: '2025 – Present · Hyderabad',
+      when: 'Mar 2025 – Present · Hyderabad',
       bullets: [
-        'Proposed a guided agent instead of an open chat for tello.ai, Total Wireless’s AI assistant; wrote the conversation before any screen, then designed its stepper and plan cards. In the team’s 4-week A/B test with 2,400 users, conversion rose 7%, plan selection became 5× faster (15 → 2.8 min), CSAT rose 12% and drop-off fell 6%. Now live.',
-        'Prototyped a conversational phone activation flow that replaces a 12+ screen form: camera scanning for IMEI, SIM number and plan PIN across three scan flows with 20+ states; presented it to leadership.',
-        'Own UX and design-system work on my team; guide two junior designers, reviewing their work and setting direction.',
+        'Choosing a phone plan took customers about 15 minutes. Proposed a guided agent instead of an open chat for tello.ai, Total Wireless’s AI assistant, wrote the conversation first, then designed its stepper and plan cards. Now live.',
+        'In the team’s 4-week A/B test with 2,400 users, choosing a plan took 2.8 minutes instead of 15, conversion rose 7%, CSAT rose 12% and drop-off fell 6%.',
+        'Prototyped a conversational phone activation flow to replace a form of 12+ screens: the camera reads the IMEI, SIM number and plan PIN, and every failed scan has a way forward. Designed 20+ states and presented it to leadership.',
+        'Own UX and design-system work on my team. Guide two junior designers, reviewing their work and setting direction.',
       ],
     },
     {
       role: 'Experience Designer · HARMAN International',
-      when: '2024 – 2025 · Bengaluru',
+      when: 'Feb 2024 – Feb 2025 · Bengaluru',
       bullets: [
-        'Designed in-vehicle audio for Audio by Bang & Olufsen — feel-based sound control (Beosonic), AI sound tuning and QR sign-in — shipped in Hyundai and Skoda vehicles.',
-        'When an engineer wanted to keep the 3-layer equaliser, proposed testing both on the same tasks; with 98 participants in the car, the 1-layer gesture model cut interaction time 40% and distraction 10%, with 76% satisfaction.',
-        'Aligned with Bang & Olufsen in a 2-day workshop and had each section approved with them; in-car testing with live sound and light fed six fixes into the spec.',
+        'Designed in-car audio for Audio by Bang & Olufsen, shipped in Hyundai and Skoda vehicles: one-gesture sound control, AI sound tuning in plain words, and QR sign-in.',
+        'When an engineer wanted to keep the 3-layer equaliser, proposed testing both on the same tasks. With 98 people in the car, the one-gesture design cut interaction time 40% and driver distraction 10%.',
+        'Aligned with Bang & Olufsen in a 2-day workshop and had each section approved with them. In-car testing with live sound and light put six fixes into the spec.',
       ],
     },
     {
       role: 'Associate Experience Designer · HARMAN International',
-      when: '2022 – 2024 · Bengaluru',
+      when: 'Feb 2022 – Feb 2024 · Bengaluru',
       bullets: [
-        'Designed One Audio, a connected multi-device audio app for Harman Kardon, shown in HARMAN’s AutoOne cockpit at CES 2024 and shipped in BMW and Subaru vehicles; with a UX researcher, ran prototype validation with about 2,000 US participants: 65% faster device setup, +13% multi-device use and a 4.2/5 rating.',
-        'Treated the 15-step CES demo as the user journey; wrote adaptation rules so one app reflowed across five in-car display formats on three cars, and reviewed every build against the design through to production.',
+        'Designed One Audio, a multi-device audio app for Harman Kardon, shown at CES 2024 and shipped in BMW and Subaru vehicles.',
+        'Ran prototype testing with a UX researcher and about 2,000 US participants: 65% faster device setup, 13% more multi-device use and a 4.2/5 rating.',
+        'Wrote the layout rules that fit one app to five in-car display formats, and reviewed every build through to production.',
       ],
     },
   ],
+  /** One short section on the one-page résumé; the popup shows each product in full below. */
+  own: [
+    'Bracket (use-bracket.com), live: an AI memory for small teams that finds scope, date and price decisions in email and Slack, and asks a person before changing anything. #9 on Product Hunt, with a 53-component design system.',
+    'DarpanAI (darpan-ai.com), live: an AI video director for creators that coaches out loud in Hindi. In the first two weeks, 65 creators signed up and 6 paid.',
+  ],
   independent: [
     {
-      role: 'Founder & Product Designer · DarpanAI (independent product)',
+      role: 'Product Designer & Builder · DarpanAI (independent product)',
       when: '2026 – Present',
       bullets: [
         'Designed and launched an AI video director for creators in India that plans shots, coaches out loud in Hindi, scores takes and edits the reel.',
@@ -1106,7 +1122,7 @@ export const resume = {
       ],
     },
     {
-      role: 'Founder & Product Designer · Bracket (independent product)',
+      role: 'Product Designer & Builder · Bracket (independent product)',
       when: '2026 – Present',
       bullets: [
         'Designed and launched Bracket (live, v0.4; #9 on Product Hunt), an AI memory for freelancers and small teams: it detects scope, date and price decisions in email and Slack and asks a person before changing anything.',
@@ -1123,11 +1139,11 @@ export const resume = {
     },
   ],
   skills: [
-    ['AI', 'Conversational UX, Agentic AI, Human-AI interaction'],
+    ['AI', 'Conversational UX, Agentic AI, Human-in-the-loop design'],
     ['Product design', 'Interaction design, Information architecture, Prototyping, Automotive HMI, Voice UX, UX writing, 0-to-1'],
     ['Design systems', 'Design tokens, Component libraries, Accessibility'],
     ['Research', 'Usability testing, A/B testing, User interviews'],
-    ['Tools', 'Figma, FigJam, Framer, Jira, Notion, Adobe Creative Suite, Procreate'],
+    ['Tools', 'Figma, FigJam, Framer, Claude Code, Jira, Notion, Adobe Creative Suite, Procreate'],
   ] as [string, string][],
   education: 'B.Tech, Electrical & Electronics Engineering — United College of Engineering & Research, Prayagraj · 2018 – 2022',
 };

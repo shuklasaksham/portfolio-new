@@ -1,5 +1,5 @@
-// The case study, as a popup at /work/<slug>: an overview with the key result and every
-// screen, then tabs for the process, decisions and outcome. All tabs are in the HTML (the
+// The case study, as a popup at /work/<slug>: an overview that opens with the problem,
+// the decision and the result, then every screen, then tabs for the process, decisions and outcome. All tabs are in the HTML (the
 // closed ones hidden), so search engines and link readers get the whole case study.
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Body } from './CaseBody';
@@ -164,24 +164,30 @@ export function WorkModal({ c, onClose, initialTab = 'overview' }: { c: Case; on
                 const status = c.facts.find(([k]) => k === 'Status' || k === 'Type')?.[1];
                 return (
                   <>
+                    <dl className="wm__story">
+                      <div><dt>Problem</dt><dd>{c.brief.problem}</dd></div>
+                      <div><dt>{c.myCall ? 'My decision' : 'Key decision'}</dt><dd>{c.brief.decision}</dd></div>
+                      <div className="wm__story-result">
+                        <dt>Result</dt>
+                        <dd><b>{c.brief.result.n}</b> {c.brief.result.label}</dd>
+                        <dd className="wm__src">{c.brief.result.source}</dd>
+                      </div>
+                    </dl>
+
                     {lead && <div className="wm__lead">{show(lead, true)}</div>}
 
                     <dl className="wm__strip">
                       {role && <div><dt>My role</dt><dd>{role}</dd></div>}
                       {year && <div><dt>Year</dt><dd>{year}</dd></div>}
                       {status && <div><dt>Status</dt><dd>{status}</dd></div>}
-                      <div className="wm__strip-result">
-                        <dt>Key result</dt>
-                        <dd><b>{c.brief.result.n}</b> {c.brief.result.label}</dd>
-                      </div>
                     </dl>
 
                     <div className="wm__text">
                       <p className="wm__lede">{c.summary}</p>
-                      {(c.myCall || c.myPart) && (
+                      {!c.myCall && c.myPart && (
                         <blockquote className="wm__call">
-                          <p className="wm__call-h">{c.myCall ? 'My call' : 'My part'}</p>
-                          <p>{c.myCall ?? c.myPart}</p>
+                          <p className="wm__call-h">My part</p>
+                          <p>{c.myPart}</p>
                         </blockquote>
                       )}
                       {meta && (
@@ -190,7 +196,6 @@ export function WorkModal({ c, onClose, initialTab = 'overview' }: { c: Case; on
                           <p className="wm__chips">{meta.skills.map((x) => <span key={x}>{x}</span>)}</p>
                         </div>
                       )}
-                      <p className="wm__src">Result source: {c.brief.result.source}</p>
                     </div>
 
                     {rest.length > 0 && (
@@ -211,6 +216,12 @@ export function WorkModal({ c, onClose, initialTab = 'overview' }: { c: Case; on
                   <div><h3 className="wm__sec-h">What I did</h3><p>{c.brief.did}</p></div>
                   {c.myCall && c.myPart && <div><h3 className="wm__sec-h">My part</h3><p>{c.myPart}</p></div>}
                 </section>
+              )}
+              {k === 'decisions' && c.myCall && (
+                <blockquote className="wm__call wm__call--top">
+                  <p className="wm__call-h">My call</p>
+                  <p>{c.myCall}</p>
+                </blockquote>
               )}
               {c.sections.filter((x) => GROUP[x.kind] === k).map((x) => (
                 <section key={x.title} className="wm__sec">
